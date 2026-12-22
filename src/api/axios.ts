@@ -1,20 +1,10 @@
-
-
 import axios from "axios";
-import keycloak from "../auth/keycloak";
 
 const api = axios.create({
-    baseURL: "http://localhost:5000",
-});
-
-api.interceptors.request.use(async (config) => {
-    if (keycloak.authenticated) {
-        await keycloak.updateToken(30);
-
-        config.headers.Authorization = `Bearer ${keycloak.token}`;
-    }
-
-    return config;
+    baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:5000",
+    headers: {
+        "Content-Type": "application/json",
+    },
 });
 
 export default api;
