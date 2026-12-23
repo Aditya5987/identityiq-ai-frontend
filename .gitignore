@@ -27,6 +27,8 @@ dist-ssr
 .env
 .env.*
 !.env.example
+!.env.development
+!.env.production
 
 # Build output
 dist/
