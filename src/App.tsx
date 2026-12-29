@@ -21,6 +21,8 @@ import {
 } from "./services/entra.service";
 
 import GraphExplorerPage from "./features/graph/GraphExplorerPage";
+import AIAssistantPage from "./features/ai-assistant/AIAssistantPage";
+import MCPWorkspacePage from "./features/mcp/MCPWorkspacePage";
 
 import "./App.css";
 
@@ -183,22 +185,30 @@ function App() {
               />
         )}
 
-        {activePage !== "Dashboard" &&
-          activePage !== "Identities" &&
-          activePage !== "Integrations" &&
-           activePage !== "Graph Explorer" && (
-            <section className="dashboard">
-              <div className="page-heading">
-                <div>
-                  <p className="eyebrow">WORKSPACE</p>
-                  <h1>{activePage}</h1>
-                  <p className="subtitle">
-                    This module is not implemented yet.
-                  </p>
-                </div>
-              </div>
-            </section>
-          )}
+     {activePage === "MCP Tools" && <MCPWorkspacePage />}
+
+     {activePage === "AI Assistant" && (
+        <AIAssistantPage />
+      )}
+
+    {activePage !== "Dashboard" &&
+      activePage !== "Identities" &&
+      activePage !== "Integrations" &&
+      activePage !== "Graph Explorer" &&
+      activePage !== "AI Assistant" &&
+      activePage !== "MCP Tools" && (
+        <section className="dashboard">
+          <div className="page-heading">
+            <div>
+              <p className="eyebrow">WORKSPACE</p>
+              <h1>{activePage}</h1>
+              <p className="subtitle">
+                This module is not implemented yet.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
         
       </main>
@@ -207,3 +217,6 @@ function App() {
 }
 
 export default App;
+
+
+
